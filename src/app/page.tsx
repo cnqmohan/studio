@@ -26,7 +26,7 @@ export default function Home() {
   }, []);
 
   return (
-    <MotionConfig transition={{ duration: 0.8, ease: [0.32, 0.72, 0, 1] }}>
+    <MotionConfig transition={{ duration: 1.5, ease: [0.32, 0.72, 0, 1] }}>
       <div className="flex flex-col min-h-screen bg-background">
         <Header isScrolled={isScrolled} />
         <main className="flex-grow">

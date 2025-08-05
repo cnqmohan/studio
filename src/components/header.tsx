@@ -8,7 +8,7 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -26,14 +26,16 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
       )}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-end h-20">
-          <Link href="/" aria-label="Back to homepage" className="flex items-center gap-3 absolute top-6 left-4 sm:left-6 lg:left-8">
+        <div className="flex items-center justify-between h-20">
+          <div className="flex items-center gap-3">
             <motion.div
-              initial={{ scale: 0.5, opacity: 0 }}
-              animate={{ scale: isScrolled ? 1 : 0.5, opacity: isScrolled ? 1 : 0 }}
-              transition={{ duration: 0.3 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: isScrolled ? 1 : 0 }}
+              transition={{ duration: 0.5 }}
             >
-              <Logo className="h-8 w-8 text-primary" />
+              <Link href="/" aria-label="Back to homepage">
+                <Logo className="h-8 w-8 text-primary" />
+              </Link>
             </motion.div>
             {isScrolled && (
               <motion.h1
@@ -43,7 +45,7 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
                 Fraemi-Vision
               </motion.h1>
             )}
-          </Link>
+          </div>
           <nav className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <a

@@ -8,7 +8,7 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -28,31 +28,19 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <Link href="/" aria-label="Back to homepage" className="flex items-center gap-3">
-            <AnimatePresence>
-              {isScrolled && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.5 }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
-                >
-                  <Logo className="h-8 w-8 text-primary" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-            <AnimatePresence>
-              {isScrolled && (
-                <motion.span
-                  layoutId="company-name"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="font-headline text-2xl font-bold text-foreground"
-                >
-                  Fraemi-Vision
-                </motion.span>
-              )}
-            </AnimatePresence>
+            {isScrolled && (
+              <motion.div layoutId="logo">
+                <Logo className="h-8 w-8 text-primary" />
+              </motion.div>
+            )}
+            {isScrolled && (
+              <motion.h1
+                layoutId="company-name"
+                className="font-headline text-2xl font-bold text-foreground"
+              >
+                Fraemi-Vision
+              </motion.h1>
+            )}
           </Link>
           <nav className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (

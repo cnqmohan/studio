@@ -26,20 +26,15 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
       )}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          <Link href="/" aria-label="Back to homepage" className="flex items-center gap-3">
-            <AnimatePresence>
-              {isScrolled && (
-                <motion.div
-                  initial={{ scale: 0.5, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0.5, opacity: 0 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <Logo className="h-8 w-8 text-primary" />
-                </motion.div>
-              )}
-            </AnimatePresence>
+        <div className="flex items-center justify-end h-20">
+          <Link href="/" aria-label="Back to homepage" className="flex items-center gap-3 absolute top-6 left-4 sm:left-6 lg:left-8">
+            <motion.div
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: isScrolled ? 1 : 0.5, opacity: isScrolled ? 1 : 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <Logo className="h-8 w-8 text-primary" />
+            </motion.div>
             {isScrolled && (
               <motion.h1
                 layoutId="company-name"

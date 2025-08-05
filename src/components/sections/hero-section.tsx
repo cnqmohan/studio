@@ -18,17 +18,14 @@ export default function HeroSection({ isScrolled }: { isScrolled: boolean }) {
         >
           <Logo className="h-24 w-24 md:h-32 md:w-32 text-primary mb-6" />
         </motion.div>
-        <AnimatePresence>
           {!isScrolled && (
             <motion.h1
               layoutId="company-name"
-              exit={{ opacity: 0, y: -20 }}
               className="font-headline text-5xl md:text-7xl font-bold text-foreground"
             >
               Fraemi-Vision
             </motion.h1>
           )}
-        </AnimatePresence>
         <motion.p 
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}

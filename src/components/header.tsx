@@ -29,19 +29,14 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
         <div className="flex items-center justify-between h-20">
           <Link href="/" aria-label="Back to homepage" className="flex items-center gap-3">
             <Logo className="h-8 w-8 text-primary" />
-            <AnimatePresence>
               {isScrolled && (
                 <motion.span
                   layoutId="company-name"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
                   className="font-headline text-2xl font-bold text-foreground"
                 >
                   Fraemi-Vision
                 </motion.span>
               )}
-            </AnimatePresence>
           </Link>
           <nav className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (

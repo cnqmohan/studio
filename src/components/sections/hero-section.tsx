@@ -21,7 +21,7 @@ export default function HeroSection({ isScrolled }: { isScrolled: boolean }) {
         {!isScrolled && (
           <motion.h1
             layoutId="company-name"
-            className="font-headline text-5xl md:text-7xl font-bold text-foreground"
+            className="font-headline text-2xl font-bold text-foreground"
           >
             Fraemi-Vision
           </motion.h1>

@@ -19,18 +19,17 @@ const navLinks = [
 export default function Header({ isScrolled }: { isScrolled: boolean }) {
   return (
     <motion.header
-      layout
       className={cn(
-        "fixed top-0 left-0 right-0 z-50",
-        isScrolled ? "bg-background/80" : "bg-transparent"
+        "fixed top-0 left-0 right-0 z-50 transition-colors duration-500",
+        isScrolled ? "bg-background/80 backdrop-blur-sm" : "bg-transparent"
       )}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <div className="flex items-center gap-3">
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: isScrolled ? 1 : 0, scale: isScrolled ? 1 : 0.9 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: isScrolled ? 1 : 0 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
             >
               <Link href="/" aria-label="Back to homepage">

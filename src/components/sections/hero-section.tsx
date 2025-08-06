@@ -18,14 +18,18 @@ export default function HeroSection({ isScrolled }: { isScrolled: boolean }) {
         >
           <Logo className="h-24 w-24 md:h-32 md:w-32 text-primary mb-6" />
         </motion.div>
-        {!isScrolled && (
-          <motion.h1
-            layoutId="company-name"
-            className="font-headline text-2xl font-bold text-foreground"
-          >
-            Fraemi-Vision
-          </motion.h1>
-        )}
+        
+        <div className="h-[32px]">
+          {!isScrolled && (
+            <motion.h1
+              layoutId="company-name"
+              className="font-headline text-2xl font-bold text-foreground"
+            >
+              Fraemi-Vision
+            </motion.h1>
+          )}
+        </div>
+
         <motion.p
           className="mt-4 text-lg md:text-xl text-foreground/70 max-w-2xl"
         >

@@ -19,6 +19,9 @@ const navLinks = [
 export default function Header({ isScrolled }: { isScrolled: boolean }) {
   return (
     <motion.header
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-colors duration-500",
         isScrolled ? "bg-background/80 backdrop-blur-sm" : "bg-transparent"
@@ -28,9 +31,9 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
         <div className="flex items-center justify-between h-20">
           <div className="flex items-center gap-3">
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: isScrolled ? 1 : 0 }}
-              transition={{ duration: 1, ease: "easeOut" }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: isScrolled ? 1 : 0, scale: isScrolled ? 1 : 0.9 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
             >
               <Link href="/" aria-label="Back to homepage">
                 <Logo className="h-8 w-8 text-primary" />
@@ -39,7 +42,7 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
             <div>
               <motion.h1
                 layoutId="company-name"
-                className="font-headline text-2xl font-bold text-foreground"
+                className="font-headline text-3xl font-bold text-foreground"
               >
                 Fraemi-Vision
               </motion.h1>

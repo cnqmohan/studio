@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import Logo from "@/components/logo";
 import { ArrowDown } from "lucide-react";
@@ -19,12 +21,13 @@ export default function HeroSection({ isScrolled }: { isScrolled: boolean }) {
           <Logo className="h-24 w-24 md:h-32 md:w-32 text-primary mb-6" />
         </motion.div>
         
-        <div className="h-[40px]">
+        <div className="h-[40px] flex items-center gap-3">
+           <div className="w-8" />
           {!isScrolled && (
             <div>
               <motion.h1
                 layoutId="company-name"
-                className="font-headline text-2xl font-bold text-foreground"
+                className="font-headline text-3xl font-bold text-foreground"
               >
                 Fraemi-Vision
               </motion.h1>

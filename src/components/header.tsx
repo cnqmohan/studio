@@ -39,7 +39,7 @@ export default function Header({ isScrolled }: { isScrolled: boolean }) {
             <div>
               <motion.h1
                 layoutId="company-name"
-                className="font-headline text-3xl font-bold text-foreground"
+                className="font-headline text-2xl font-bold text-foreground"
               >
                 Fraemi-Vision
               </motion.h1>

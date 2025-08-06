@@ -21,12 +21,14 @@ export default function HeroSection({ isScrolled }: { isScrolled: boolean }) {
         
         <div className="h-[40px] flex items-center justify-center">
           {!isScrolled && (
+            <div>
               <motion.h1
                 layoutId="company-name"
                 className="font-headline text-3xl font-bold text-foreground"
               >
                 Fraemi-Vision
               </motion.h1>
+            </div>
           )}
         </div>
 

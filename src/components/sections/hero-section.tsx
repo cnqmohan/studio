@@ -19,7 +19,7 @@ export default function HeroSection({ isScrolled }: { isScrolled: boolean }) {
           <Logo className="h-24 w-24 md:h-32 md:w-32 text-primary mb-6" />
         </motion.div>
         
-        <div className="h-[40px] flex items-center justify-center">
+        <div className="h-[40px]">
           {!isScrolled && (
             <div>
               <motion.h1
